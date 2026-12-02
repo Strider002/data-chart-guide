@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="要找出更多正例，得接受多少误报？">
+  <meta name="theme-color" content="#ffffff">
+  <title>精确率–召回率曲线 · 数据分析方法与图表指南</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../app.js"></script>
+</head>
+<body class="detail">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>数据分析方法与图表指南</span>
+    </a>
+    <div class="header-actions">
+      <a class="repository" href="https://github.com/Strider002/data-chart-guide">GitHub 源码</a>
+      <button type="button" class="menu-toggle" aria-controls="sidebar" aria-expanded="false">图表目录</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="directory-title">
+      <div class="sidebar-heading">
+        <h2 id="directory-title">图表目录</h2>
+        <span class="chart-count" id="chart-count" role="status">25 张</span>
+      </div>
+      <div class="search" hidden>
+        <label class="visually-hidden" for="chart-search">搜索图表或方法</label>
+        <input id="chart-search" type="search" placeholder="搜索图表或方法" autocomplete="off">
+      </div>
+      <nav aria-label="图表目录">
+        <a href="../index.html" class="overview-link">全部图表</a>
+        <section class="nav-group"><h3>分布与探索</h3><ul><li><a class="nav-link" data-search="平面直方图 Histogram 频数统计与经验密度" href="../charts/histogram.html">平面直方图</a></li><li><a class="nav-link" data-search="核密度图 Kernel density plot 高斯核密度估计（KDE）" href="../charts/density.html">核密度图</a></li><li><a class="nav-link" data-search="箱线图 Box plot 四分位数汇总与 Tukey 箱线图" href="../charts/boxplot.html">箱线图</a></li><li><a class="nav-link" data-search="经验累积分布图 Empirical CDF 经验累积分布函数（ECDF）" href="../charts/ecdf.html">经验累积分布图</a></li><li><a class="nav-link" data-search="Q–Q 图 Normal Q–Q plot 正态概率图与分布诊断" href="../charts/qq.html">Q–Q 图</a></li></ul></section><section class="nav-group"><h3>变量关系</h3><ul><li><a class="nav-link" data-search="散点拟合图 Scatter with fitted line 简单线性回归（OLS）" href="../charts/scatter-fit.html">散点拟合图</a></li><li><a class="nav-link" data-search="相关系数热图 Correlation heatmap Pearson 相关分析" href="../charts/correlation.html">相关系数热图</a></li><li><a class="nav-link" data-search="六边形分箱图 Hexbin plot 二维分箱与频数聚合" href="../charts/hexbin.html">六边形分箱图</a></li><li><a class="nav-link" data-search="回归系数区间图 Coefficient interval plot 多元线性回归与系数区间" href="../charts/coefficients.html">回归系数区间图</a></li><li><a class="nav-link" data-search="交互效应图 Interaction plot 带交互项的线性模型" href="../charts/interaction.html">交互效应图</a></li></ul></section><section class="nav-group"><h3>回归与诊断</h3><ul><li><a class="nav-link" data-search="残差图 Residuals vs fitted 线性回归的残差诊断" href="../charts/residual.html">残差图</a></li><li><a class="nav-link" data-search="尺度–位置图 Scale–location plot 内部学生化残差与局部回归" href="../charts/scale-location.html">尺度–位置图</a></li><li><a class="nav-link" data-search="Cook 距离图 Cook’s distance plot OLS 影响诊断" href="../charts/cooks-distance.html">Cook 距离图</a></li><li><a class="nav-link" data-search="实际值与预测值对比图 Observed vs predicted 留出集评估与回归误差" href="../charts/actual-predicted.html">实际值与预测值对比图</a></li><li><a class="nav-link" data-search="部分依赖图 Partial dependence plot 随机森林与部分依赖（PDP）" href="../charts/partial-dependence.html">部分依赖图</a></li></ul></section><section class="nav-group"><h3>时间序列与预测</h3><ul><li><a class="nav-link" data-search="时间序列折线图 Time-series plot 滑动平均与趋势初探" href="../charts/time-series.html">时间序列折线图</a></li><li><a class="nav-link" data-search="预测区间图 Forecast interval plot 线性趋势与单个未来观测的预测区间" href="../charts/forecast.html">预测区间图</a></li><li><a class="nav-link" data-search="自相关函数图（ACF） Autocorrelation plot 自相关估计与 ARIMA 诊断" href="../charts/acf.html">自相关函数图（ACF）</a></li><li><a class="nav-link" data-search="滚动预测误差图 Rolling forecast error 滚动起点验证与 MAE" href="../charts/rolling-error.html">滚动预测误差图</a></li></ul></section><section class="nav-group"><h3>降维与空间</h3><ul><li><a class="nav-link" data-search="碎石图 Scree plot 主成分分析（PCA）" href="../charts/scree.html">碎石图</a></li><li><a class="nav-link" data-search="PCA 双标图 PCA biplot 主成分得分与变量载荷" href="../charts/pca-biplot.html">PCA 双标图</a></li><li><a class="nav-link" data-search="层次聚类树状图 Hierarchical clustering dendrogram Ward 凝聚层次聚类" href="../charts/dendrogram.html">层次聚类树状图</a></li><li><a class="nav-link" data-search="空间矢量图 3D vector field 三维矢量场与流场模拟" href="../charts/vector-field.html">空间矢量图</a></li></ul></section><section class="nav-group"><h3>分类模型评估</h3><ul><li><a class="nav-link" data-search="ROC 曲线 Receiver operating characteristic 二分类分数、阈值与 ROC AUC" href="../charts/roc.html">ROC 曲线</a></li><li><a class="nav-link" data-search="精确率–召回率曲线 Precision–recall curve 二分类阈值与平均精确率（AP）" href="../charts/precision-recall.html" aria-current="page">精确率–召回率曲线</a></li></ul></section>
+      </nav>
+      <p class="empty" id="empty-directory" hidden>没有找到匹配的图表。</p>
+    </aside>
+    <main class="main" id="main" tabindex="-1">
+
+      <article class="chart-detail" aria-labelledby="chart-title">
+        <nav class="breadcrumb" aria-label="当前位置">
+          <a href="../index.html">全部图表</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#classification">分类模型评估</a>
+        </nav>
+        <header class="detail-heading">
+          <p class="english" lang="en">Precision–recall curve</p>
+          <h1 id="chart-title">精确率–召回率曲线</h1>
+          <p class="question">要找出更多正例，得接受多少误报？</p>
+        </header>
+        <div class="detail-grid">
+          <figure class="example">
+            <div class="example-heading">
+              <h2>正例较少时的精确率与召回率</h2><span>模拟数据</span>
+            </div>
+            <img src="../assets/charts/precision-recall.png" width="1120" height="716"
+                 alt="正例较少时的精确率与召回率" aria-describedby="example-caption example-reading">
+            <figcaption id="example-caption">使用与 ROC 图相同的 260 条测试记录。红色水平线是测试集正例率，图例报告平均精确率 AP。</figcaption>
+            <div class="downloads">
+              <a href="../assets/charts/precision-recall.png" download>下载例图</a>
+              <a href="../assets/data/precision-recall.csv" download>下载数据 CSV</a>
+            </div>
+          </figure>
+          <div class="reading">
+            <section>
+              <h2>例图怎么读</h2>
+              <p id="example-reading">沿横轴向右表示找回更多正例，纵轴显示告警中真正例的比例。目标召回率固定后，可以比较哪条曲线在该位置更高。</p>
+            </section>
+            <section>
+              <h2>什么时候用</h2>
+              <p>适合异常筛查、检索和少数类识别。精确率受正例比例影响，跨数据集比较时要同时看测试集构成和应用阈值。</p>
+            </section>
+            <a class="method-link" href="#method">查看模型与公式</a>
+          </div>
+        </div>
+        <section class="method" id="method" aria-labelledby="method-title">
+          <div class="method-description">
+            <h2 id="method-title">模型与公式</h2>
+            <h3>二分类阈值与平均精确率（AP）</h3>
+            <p>沿分类分数依次扫过阈值，记录精确率和召回率。AP 用每次召回率增加量对对应精确率加权汇总。</p>
+            <a class="source" href="https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics">scikit-learn · 分类评估</a>
+          </div>
+          <div class="equation-card">
+            <div class="equation" role="region" aria-label="核心公式" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>k</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>k</mi></msub></mrow></math></div>
+            <p>P 是精确率，R 是召回率；AP 中的 k 按召回率递增排列。例图使用同一测试集比较。</p>
+          </div>
+        </section>
+        <nav class="pagination" aria-label="相邻图表"><a class="previous" href="roc.html"><small>上一张图</small><span>ROC 曲线</span></a></nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

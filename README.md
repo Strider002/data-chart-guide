@@ -1,16 +1,22 @@
 # 数据分析方法与图表指南
 
-按图表名称浏览例图，了解它能看出什么、常搭配哪些方法，以及如何读图。首版包含 9 张图，覆盖统计分布、回归诊断、预测评估、降维和空间矢量。
+在首页直接浏览 [25 种图表](https://strider002.github.io/data-chart-guide/)。每个详情页包含例图、解读、使用条件、模型说明、公式及符号解释。所有例图使用模拟数据，页面提供例图与 CSV 下载。
 
 ## 本地查看
 
-浏览器打开 `index.html` 即可。也可在项目目录运行 `python -m http.server 8000`，然后访问 `http://localhost:8000/`。网站使用原生 HTML、CSS 和 JavaScript，可直接由 GitHub Pages 从仓库根目录提供。
+浏览器打开 `index.html` 即可。也可在项目目录运行 `python -m http.server 8000`，然后打开本机 8000 端口。提交到仓库中的网页由 Python 预先生成，可直接部署到 GitHub Pages。
 
 ## 更新图表
 
-目录和说明在 `catalog.js`。示例均使用模拟数据，图像和对应 CSV 分别放在 `assets/charts/` 和 `assets/data/`。固定随机种子、数据生成和分析步骤见 `scripts/generate_charts.py`。
+目录、模型说明和公式放在 `guide.py`。`build_site.py` 将内容生成首页和各图表详情页，并把 LaTeX 公式转成浏览器原生 MathML。使用 Matplotlib 生成科研配色的例图，图像和对应示例数据分别放在 `assets/charts/` 和 `assets/data/`。
 
-如需重生成图表，先安装 `matplotlib>=3.10`、`numpy`、`scipy`，再运行 `python scripts/generate_charts.py`。如需指定中文字体，使用 `--font` 参数传入字体文件路径。
+修改内容或例图后，运行下面的命令并提交更新后的网页和资源。只修改文字或公式时，可以跳过图表生成。图表脚本会尝试使用已安装的中文字体，也可通过 `--font` 传入字体文件路径。
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/generate_charts.py
+python build_site.py
+```
 
 ## 图表设计参考
 

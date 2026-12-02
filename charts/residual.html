@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="拟合误差是否随着预测水平产生系统变化？">
+  <meta name="theme-color" content="#ffffff">
+  <title>残差图 · 数据分析方法与图表指南</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../app.js"></script>
+</head>
+<body class="detail">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>数据分析方法与图表指南</span>
+    </a>
+    <div class="header-actions">
+      <a class="repository" href="https://github.com/Strider002/data-chart-guide">GitHub 源码</a>
+      <button type="button" class="menu-toggle" aria-controls="sidebar" aria-expanded="false">图表目录</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="directory-title">
+      <div class="sidebar-heading">
+        <h2 id="directory-title">图表目录</h2>
+        <span class="chart-count" id="chart-count" role="status">25 张</span>
+      </div>
+      <div class="search" hidden>
+        <label class="visually-hidden" for="chart-search">搜索图表或方法</label>
+        <input id="chart-search" type="search" placeholder="搜索图表或方法" autocomplete="off">
+      </div>
+      <nav aria-label="图表目录">
+        <a href="../index.html" class="overview-link">全部图表</a>
+        <section class="nav-group"><h3>分布与探索</h3><ul><li><a class="nav-link" data-search="平面直方图 Histogram 频数统计与经验密度" href="../charts/histogram.html">平面直方图</a></li><li><a class="nav-link" data-search="核密度图 Kernel density plot 高斯核密度估计（KDE）" href="../charts/density.html">核密度图</a></li><li><a class="nav-link" data-search="箱线图 Box plot 四分位数汇总与 Tukey 箱线图" href="../charts/boxplot.html">箱线图</a></li><li><a class="nav-link" data-search="经验累积分布图 Empirical CDF 经验累积分布函数（ECDF）" href="../charts/ecdf.html">经验累积分布图</a></li><li><a class="nav-link" data-search="Q–Q 图 Normal Q–Q plot 正态概率图与分布诊断" href="../charts/qq.html">Q–Q 图</a></li></ul></section><section class="nav-group"><h3>变量关系</h3><ul><li><a class="nav-link" data-search="散点拟合图 Scatter with fitted line 简单线性回归（OLS）" href="../charts/scatter-fit.html">散点拟合图</a></li><li><a class="nav-link" data-search="相关系数热图 Correlation heatmap Pearson 相关分析" href="../charts/correlation.html">相关系数热图</a></li><li><a class="nav-link" data-search="六边形分箱图 Hexbin plot 二维分箱与频数聚合" href="../charts/hexbin.html">六边形分箱图</a></li><li><a class="nav-link" data-search="回归系数区间图 Coefficient interval plot 多元线性回归与系数区间" href="../charts/coefficients.html">回归系数区间图</a></li><li><a class="nav-link" data-search="交互效应图 Interaction plot 带交互项的线性模型" href="../charts/interaction.html">交互效应图</a></li></ul></section><section class="nav-group"><h3>回归与诊断</h3><ul><li><a class="nav-link" data-search="残差图 Residuals vs fitted 线性回归的残差诊断" href="../charts/residual.html" aria-current="page">残差图</a></li><li><a class="nav-link" data-search="尺度–位置图 Scale–location plot 内部学生化残差与局部回归" href="../charts/scale-location.html">尺度–位置图</a></li><li><a class="nav-link" data-search="Cook 距离图 Cook’s distance plot OLS 影响诊断" href="../charts/cooks-distance.html">Cook 距离图</a></li><li><a class="nav-link" data-search="实际值与预测值对比图 Observed vs predicted 留出集评估与回归误差" href="../charts/actual-predicted.html">实际值与预测值对比图</a></li><li><a class="nav-link" data-search="部分依赖图 Partial dependence plot 随机森林与部分依赖（PDP）" href="../charts/partial-dependence.html">部分依赖图</a></li></ul></section><section class="nav-group"><h3>时间序列与预测</h3><ul><li><a class="nav-link" data-search="时间序列折线图 Time-series plot 滑动平均与趋势初探" href="../charts/time-series.html">时间序列折线图</a></li><li><a class="nav-link" data-search="预测区间图 Forecast interval plot 线性趋势与单个未来观测的预测区间" href="../charts/forecast.html">预测区间图</a></li><li><a class="nav-link" data-search="自相关函数图（ACF） Autocorrelation plot 自相关估计与 ARIMA 诊断" href="../charts/acf.html">自相关函数图（ACF）</a></li><li><a class="nav-link" data-search="滚动预测误差图 Rolling forecast error 滚动起点验证与 MAE" href="../charts/rolling-error.html">滚动预测误差图</a></li></ul></section><section class="nav-group"><h3>降维与空间</h3><ul><li><a class="nav-link" data-search="碎石图 Scree plot 主成分分析（PCA）" href="../charts/scree.html">碎石图</a></li><li><a class="nav-link" data-search="PCA 双标图 PCA biplot 主成分得分与变量载荷" href="../charts/pca-biplot.html">PCA 双标图</a></li><li><a class="nav-link" data-search="层次聚类树状图 Hierarchical clustering dendrogram Ward 凝聚层次聚类" href="../charts/dendrogram.html">层次聚类树状图</a></li><li><a class="nav-link" data-search="空间矢量图 3D vector field 三维矢量场与流场模拟" href="../charts/vector-field.html">空间矢量图</a></li></ul></section><section class="nav-group"><h3>分类模型评估</h3><ul><li><a class="nav-link" data-search="ROC 曲线 Receiver operating characteristic 二分类分数、阈值与 ROC AUC" href="../charts/roc.html">ROC 曲线</a></li><li><a class="nav-link" data-search="精确率–召回率曲线 Precision–recall curve 二分类阈值与平均精确率（AP）" href="../charts/precision-recall.html">精确率–召回率曲线</a></li></ul></section>
+      </nav>
+      <p class="empty" id="empty-directory" hidden>没有找到匹配的图表。</p>
+    </aside>
+    <main class="main" id="main" tabindex="-1">
+
+      <article class="chart-detail" aria-labelledby="chart-title">
+        <nav class="breadcrumb" aria-label="当前位置">
+          <a href="../index.html">全部图表</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#diagnostics">回归与诊断</a>
+        </nav>
+        <header class="detail-heading">
+          <p class="english" lang="en">Residuals vs fitted</p>
+          <h1 id="chart-title">残差图</h1>
+          <p class="question">拟合误差是否随着预测水平产生系统变化？</p>
+        </header>
+        <div class="detail-grid">
+          <figure class="example">
+            <div class="example-heading">
+              <h2>线性回归的拟合值与残差</h2><span>模拟数据</span>
+            </div>
+            <img src="../assets/charts/residual.png" width="1120" height="716"
+                 alt="线性回归的拟合值与残差" aria-describedby="example-caption example-reading">
+            <figcaption id="example-caption">72 条模拟记录。横轴为拟合值，红色虚线为零残差。</figcaption>
+            <div class="downloads">
+              <a href="../assets/charts/residual.png" download>下载例图</a>
+              <a href="../assets/data/residual.csv" download>下载数据 CSV</a>
+            </div>
+          </figure>
+          <div class="reading">
+            <section>
+              <h2>例图怎么读</h2>
+              <p id="example-reading">图右侧的点向上下散得更开，提示误差随拟合值上升而变大。若点云中心本身呈弧形，则还要检查均值模型是否遗漏了非线性。</p>
+            </section>
+            <section>
+              <h2>什么时候用</h2>
+              <p>适合检查线性回归和其他有连续响应的拟合。对异方差判断可搭配尺度–位置图；评估新样本误差则使用独立测试集或交叉验证。</p>
+            </section>
+            <a class="method-link" href="#method">查看模型与公式</a>
+          </div>
+        </div>
+        <section class="method" id="method" aria-labelledby="method-title">
+          <div class="method-description">
+            <h2 id="method-title">模型与公式</h2>
+            <h3>线性回归的残差诊断</h3>
+            <p>把每条观测与该模型在训练样本上的拟合值相减，再以拟合值为横坐标作图。残差揭示模型留在数据中的结构。</p>
+            <a class="source" href="https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/regrdiag.htm">NIST 回归诊断</a>
+          </div>
+          <div class="equation-card">
+            <div class="equation" role="region" aria-label="核心公式" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mover><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><msubsup><mi>&#x1D431;</mi><mi>i</mi><mo>&#x022A4;</mo></msubsup><mover><mrow><mrow><mi mathvariant="bold-italic">&#x003B2;</mi></mrow></mrow><mo>&#x0005E;</mo></mover></mrow></math></div>
+            <p>eᵢ 是原始残差，xᵢ 包含模型用到的输入，带截距时包含常数 1。</p>
+          </div>
+        </section>
+        <nav class="pagination" aria-label="相邻图表"><a class="previous" href="interaction.html"><small>上一张图</small><span>交互效应图</span></a><a class="next" href="scale-location.html"><small>下一张图</small><span>尺度–位置图</span></a></nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
