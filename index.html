@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按图表名称查找例图，了解图能看出什么，以及它配合哪些统计方法、回归和预测模型。">
+  <meta name="theme-color" content="#ffffff">
+  <title>数据分析方法与图表指南</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到图表内容</a>
+  <header class="site-header">
+    <a href="#scree" class="brand" aria-label="数据分析方法与图表指南首页">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>数据分析方法与图表指南</span>
+    </a>
+    <button type="button" class="menu-toggle" aria-controls="sidebar" aria-expanded="false">图表目录</button>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-labelledby="directory-title">
+      <div class="sidebar-heading">
+        <h2 id="directory-title">图表目录</h2>
+        <span id="chart-count" class="chart-count"></span>
+      </div>
+      <div class="search">
+        <label class="sr-only" for="chart-search">搜索图表</label>
+        <input id="chart-search" type="search" placeholder="搜索图表名称" autocomplete="off">
+      </div>
+      <nav id="chart-nav" aria-label="图表目录"></nav>
+      <p id="no-results" class="no-results" role="status" hidden>没有找到匹配的图表。</p>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+      <article id="chart-detail" aria-labelledby="chart-title">
+        <header class="article-heading">
+          <p id="chart-category" class="category"></p>
+          <h1 id="chart-title" tabindex="-1"></h1>
+          <p id="chart-intro" class="intro"></p>
+        </header>
+
+        <div class="chart-layout">
+          <figure class="chart-card">
+            <div class="figure-heading">
+              <h2 id="figure-title"></h2>
+              <span class="example-label">模拟数据</span>
+            </div>
+            <img id="figure-image" width="1120" height="716" alt="">
+            <figcaption>
+              <p id="figure-caption"></p>
+              <a id="figure-data" class="text-link" download>下载示例数据</a>
+            </figcaption>
+          </figure>
+
+          <div class="explanation">
+            <section class="note">
+              <h2>这张图有什么用</h2>
+              <p id="chart-purpose"></p>
+            </section>
+            <section class="note">
+              <h2>常搭配的方法</h2>
+              <ul id="chart-methods" class="methods"></ul>
+            </section>
+            <section class="note reading">
+              <h2>怎么看这个例子</h2>
+              <p id="chart-reading"></p>
+            </section>
+          </div>
+        </div>
+
+        <nav id="page-navigation" class="pagination" aria-label="相邻图表"></nav>
+      </article>
+      <noscript><p>需要启用 JavaScript 才能浏览图表目录。</p></noscript>
+    </main>
+  </div>
+</body>
+</html>
