@@ -12,6 +12,10 @@ from additional_charts import (
     scale_location, time_series,
 )
 from reference_charts import REFERENCE_CHARTS
+import v1_domains
+import v1_exploration
+import v1_modeling
+import v1_spatial
 
 
 def main():
@@ -26,6 +30,7 @@ def main():
         actual_predicted, partial_dependence, time_series, forecast, acf,
         rolling_error, scree, pca_biplot, clustered_tree, vector_field, classifier_curves,
         *REFERENCE_CHARTS,
+        v1_exploration.plots, v1_modeling.plots, v1_domains.plots, v1_spatial.plots,
     ):
         generate()
 

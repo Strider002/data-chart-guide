@@ -43,10 +43,11 @@ def configure_plotting(font_path):
             raise SystemExit("Install a Chinese font or pass --font with its file path.")
 
     plt.rcParams.update({
-        "font.family": family,
+        "font.family": [family, "DejaVu Sans"],
         "font.size": 16,
         "axes.labelcolor": INK,
-        "axes.edgecolor": "#8290a6",
+        "axes.edgecolor": "#71839a",
+        "axes.linewidth": .85,
         "axes.unicode_minus": False,
         "text.color": INK,
         "xtick.color": MUTED,
@@ -64,7 +65,7 @@ def panel(*, grid_axis="both", margins=(.15, .95, .17, .93)):
     left, right, bottom, top = margins
     fig.subplots_adjust(left=left, right=right, bottom=bottom, top=top)
     ax.set_axisbelow(True)
-    ax.grid(axis=grid_axis, color=LINE, linewidth=.8)
+    ax.grid(axis=grid_axis, color=LINE, linewidth=.72)
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(length=0, pad=7)
     return fig, ax
@@ -72,6 +73,17 @@ def panel(*, grid_axis="both", margins=(.15, .95, .17, .93)):
 
 def save_example(slug, fig, columns, rows):
     fig.savefig(ROOT / "assets" / "charts" / f"{slug}.png", dpi=160)
+    spatial = next((axis for axis in fig.axes if axis.name == "3d"), None)
+    if spatial is not None:
+        views = ROOT / "assets" / "views"
+        views.mkdir(exist_ok=True)
+        azimuth = spatial.azim
+        spatial.view_init(elev=25, azim=azimuth + 95)
+        fig.savefig(views / f"{slug}-reverse.png", dpi=160)
+        spatial.view_init(elev=90, azim=azimuth)
+        spatial.set_zticks([])
+        spatial.set_zlabel("")
+        fig.savefig(views / f"{slug}-top.png", dpi=160)
     plt.close(fig)
     with (ROOT / "assets" / "data" / f"{slug}.csv").open(
         "w", encoding="utf-8-sig", newline=""

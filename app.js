@@ -8,6 +8,12 @@ const count = document.querySelector("#chart-count");
 const directoryGroups = [...sidebar.querySelectorAll(".nav-group")];
 const galleryGroups = [...document.querySelectorAll(".chart-group")];
 const chartLinks = [...sidebar.querySelectorAll(".nav-link")];
+const tools = document.querySelector("#catalog-tools");
+const homeSearch = document.querySelector("#home-search");
+const maxStars = document.querySelector("#filter-stars");
+const dimension = document.querySelector("#filter-dimension");
+const clear = document.querySelector("#clear-filters");
+const resultsCount = document.querySelector("#filter-count");
 let expandedBeforeSearch = null;
 
 // Links shared from the original hash-based site still open their chart pages.
@@ -28,10 +34,15 @@ function normalize(value) {
 
 function filter() {
   const query = normalize(search.value.trim());
-  const match = item => normalize(item.dataset.search).includes(query);
+  const stars = Number(maxStars?.value ?? 5);
+  const view = dimension?.value ?? "";
+  const activeFilter = Boolean(query || view || stars < 5);
+  const match = item => normalize(item.dataset.search).includes(query)
+    && Number(item.dataset.stars) <= stars
+    && (!view || item.dataset.dimension === view);
   let visible = 0;
 
-  if (query && expandedBeforeSearch === null) {
+  if (activeFilter && expandedBeforeSearch === null) {
     expandedBeforeSearch = new Set(directoryGroups.filter(group => group.open));
   }
   for (const link of chartLinks) {
@@ -41,24 +52,56 @@ function filter() {
   }
   for (const group of directoryGroups) {
     group.hidden = !group.querySelector("li:not([hidden])");
-    if (query) group.open = !group.hidden;
+    if (activeFilter) group.open = !group.hidden;
     else if (expandedBeforeSearch !== null) group.open = expandedBeforeSearch.has(group);
   }
-  if (!query) expandedBeforeSearch = null;
+  if (!activeFilter) expandedBeforeSearch = null;
   for (const group of galleryGroups) {
     for (const tile of group.querySelectorAll(".chart-tile")) tile.hidden = !match(tile);
     group.hidden = !group.querySelector(".chart-tile:not([hidden])");
   }
 
-  document.body.classList.toggle("is-filtering", Boolean(query));
   document.querySelector("#empty-directory").hidden = visible > 0;
   const emptyResults = document.querySelector("#empty-results");
   if (emptyResults) emptyResults.hidden = visible > 0;
   count.textContent = visible + " 张";
+  if (resultsCount) resultsCount.textContent = visible + " 张";
+  if (clear) clear.hidden = !activeFilter;
 }
 
 search.parentElement.hidden = false;
-search.addEventListener("input", filter);
+search.addEventListener("input", () => {
+  if (homeSearch) homeSearch.value = search.value;
+  filter();
+});
+if (tools) {
+  tools.hidden = false;
+  homeSearch.addEventListener("input", () => {
+    search.value = homeSearch.value;
+    filter();
+  });
+  maxStars.addEventListener("change", filter);
+  dimension.addEventListener("change", filter);
+  clear.addEventListener("click", () => {
+    homeSearch.value = search.value = dimension.value = "";
+    maxStars.value = "5";
+    filter();
+    homeSearch.focus();
+  });
+}
+
+const camera = document.querySelector(".camera");
+if (camera) {
+  camera.hidden = false;
+  const exampleImage = document.querySelector("#example-image");
+  const options = [...camera.querySelectorAll("button")];
+  for (const option of options) {
+    option.addEventListener("click", () => {
+      exampleImage.src = option.dataset.image;
+      for (const button of options) button.setAttribute("aria-pressed", String(button === option));
+    });
+  }
+}
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") === "false", true));
 
 document.addEventListener("keydown", event => {

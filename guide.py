@@ -18,6 +18,9 @@ class Chart:
     symbols: str
     when: str
     reference: tuple[str, str]
+    difficulty: float = 0
+    recipe: str = ""
+    is_3d: bool = False
 
 
 @dataclass(frozen=True)
@@ -87,7 +90,7 @@ GROUPS = (
               "客流增加时，销售额总体上升。两天客流相近时销售额仍可能差很多，点到直线的竖直差就是残差。",
               "简单线性回归（OLS）",
               "选择截距与斜率，使观测值到各自拟合值的竖直差的平方和最小。斜率描述示例范围内客流每增加 1 人次时，模型给出的销售额平均变化。",
-              r"(\widehat\beta_0,\widehat\beta_1)=\arg\min_{\beta_0,\beta_1}\sum_{i=1}^{n}(y_i-\beta_0-\beta_1x_i)^2",
+              r"(\widehat\beta_0,\widehat\beta_1)=\mathrm{argmin}_{\beta_0,\beta_1}\sum_{i=1}^{n}(y_i-\beta_0-\beta_1x_i)^2",
               "xᵢ 为客流量，yᵢ 为销售额，β₀ 和 β₁ 分别是截距和斜率。",
               "适合先查看二元关系。出现弧形趋势时可比较样条或局部回归。若关心控制其他因素后的关联，应使用包含这些变量的模型。",
               NIST_REGRESSION),
