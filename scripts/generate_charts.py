@@ -1,4 +1,4 @@
-"""Regenerate the 25 example figures and their CSV files."""
+"""Regenerate the example figures and their CSV files."""
 
 import argparse
 
@@ -11,6 +11,7 @@ from additional_charts import (
     ecdf, hexbin, interaction, partial_dependence, pca_biplot, qq, rolling_error,
     scale_location, time_series,
 )
+from reference_charts import REFERENCE_CHARTS
 
 
 def main():
@@ -24,6 +25,7 @@ def main():
         hexbin, coefficients, interaction, scale_location, cooks_distance,
         actual_predicted, partial_dependence, time_series, forecast, acf,
         rolling_error, scree, pca_biplot, clustered_tree, vector_field, classifier_curves,
+        *REFERENCE_CHARTS,
     ):
         generate()
 

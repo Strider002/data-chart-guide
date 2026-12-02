@@ -120,7 +120,7 @@ def home():
 
     return page(
         SITE_NAME,
-        "浏览 25 种统计、回归、预测与分类图表，查看配套模型、公式和模拟数据。",
+        f"浏览 {len(CHARTS)} 种统计、回归、预测与优化图表，查看配套模型、公式和模拟数据。",
         f"""
       <section class="home-hero" aria-labelledby="home-title">
         <div class="hero-text">

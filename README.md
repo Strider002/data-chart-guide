@@ -1,6 +1,6 @@
 # 数据分析方法与图表指南
 
-手里的数据该画什么图？这份指南收录了 **25 种常见图表**，按入门到进阶排列。每张图都有例图、读图方法、适用场景，以及对应的模型和公式。
+手里的数据该画什么图？这份指南收录了 **34 种常见图表**，按入门到进阶排列。每张图都有例图、读图方法、适用场景，以及对应的模型和公式。
 
 ## 🔗 在线网站
 
@@ -12,6 +12,7 @@
 - 找出回归误差的规律 · [残差图](https://strider002.github.io/data-chart-guide/charts/residual.html)
 - 展示预测的不确定性 · [预测区间图](https://strider002.github.io/data-chart-guide/charts/forecast.html)
 - 选择主成分数量 · [碎石图](https://strider002.github.io/data-chart-guide/charts/scree.html)
+- 比较多目标方案 · [帕累托前沿图](https://strider002.github.io/data-chart-guide/charts/pareto-front.html)
 
 所有例图均使用模拟数据，详情页提供 PNG 和 CSV 下载。
 
