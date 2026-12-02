@@ -1,22 +1,38 @@
 # 数据分析方法与图表指南
 
-在首页直接浏览 [25 种图表](https://strider002.github.io/data-chart-guide/)。每个详情页包含例图、解读、使用条件、模型说明、公式及符号解释。所有例图使用模拟数据，页面提供例图与 CSV 下载。
+手里的数据该画什么图？这份指南收录了 **25 种常见图表**，按入门到进阶排列。每张图都有例图、读图方法、适用场景，以及对应的模型和公式。
 
-## 本地查看
+## 🔗 在线网站
 
-浏览器打开 `index.html` 即可。也可在项目目录运行 `python -m http.server 8000`，然后打开本机 8000 端口。提交到仓库中的网页由 Python 预先生成，可直接部署到 GitHub Pages。
+**[strider002.github.io/data-chart-guide](https://strider002.github.io/data-chart-guide/)**
 
-## 更新图表
+## 📊 例图速览
 
-目录、模型说明和公式放在 `guide.py`。`build_site.py` 将内容生成首页和各图表详情页，并把 LaTeX 公式转成浏览器原生 MathML。使用 Matplotlib 生成科研配色的例图，图像和对应示例数据分别放在 `assets/charts/` 和 `assets/data/`。
+- 看一组数据的分布 · [平面直方图](https://strider002.github.io/data-chart-guide/charts/histogram.html)
+- 找出回归误差的规律 · [残差图](https://strider002.github.io/data-chart-guide/charts/residual.html)
+- 展示预测的不确定性 · [预测区间图](https://strider002.github.io/data-chart-guide/charts/forecast.html)
+- 选择主成分数量 · [碎石图](https://strider002.github.io/data-chart-guide/charts/scree.html)
 
-修改内容或例图后，运行下面的命令并提交更新后的网页和资源。只修改文字或公式时，可以跳过图表生成。图表脚本会尝试使用已安装的中文字体，也可通过 `--font` 传入字体文件路径。
+所有例图均使用模拟数据，详情页提供 PNG 和 CSV 下载。
+
+## 🐍 Python 项目
+
+Python 负责管理图表内容、绘制例图和生成静态网页。图表说明写在 [guide.py](guide.py)，制图入口是 [generate_charts.py](scripts/generate_charts.py)，[build_site.py](build_site.py) 负责生成目录、详情页和网页公式。
+
+<details>
+<summary>本地查看与重新生成</summary>
+
+直接用浏览器打开 `index.html` 即可查看。也可以在项目目录运行 `python -m http.server 8000`，再访问 [localhost:8000](http://localhost:8000/)。
+
+修改图表或说明后，可以运行以下命令重新生成网站。只修改说明或公式时，运行最后一条即可。若要指定制图字体，可给制图命令加上 `--font` 和中文字体文件路径。
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/generate_charts.py
 python build_site.py
 ```
+
+</details>
 
 ## 图表设计参考
 
