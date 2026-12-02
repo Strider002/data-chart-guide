@@ -154,14 +154,37 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
   background: white;
   color: var(--ink);
 }
-.nav-group { margin-top: 12px; }
-.nav-group h3 {
-  margin: 0 0 3px;
-  padding: 0 9px;
-  color: var(--muted);
-  font-size: .875rem;
+.nav-group { margin-top: 7px; }
+.nav-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 5px 10px 5px 11px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--nav-dark);
+  font-size: .94rem;
+  font-weight: bold;
+  list-style: none;
+  cursor: pointer;
 }
-.nav-group ul { padding: 0; list-style: none; }
+.nav-group summary::-webkit-details-marker { display: none; }
+.nav-group summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+.nav-group summary:hover { background: var(--wash); }
+.nav-group[open] > summary { border-color: var(--line); background: var(--wash); }
+.nav-group[open] > summary::after { transform: translateY(-2px) rotate(45deg); }
+.nav-group ul { margin: 3px 0 0 11px; padding: 0; list-style: none; }
 .nav-link, .overview-link {
   display: block;
   min-height: 32px;
@@ -185,37 +208,39 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
   max-width: 1480px;
   margin-inline: auto;
   padding: 33px clamp(28px, 3.25vw, 66px) 47px;
+  font-size: .95rem;
 }
 .home-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(22px, 3vw, 50px);
-  padding: 28px 29px;
+  padding: 20px 25px;
   border-block: 1px solid #d7e2ef;
   background: linear-gradient(110deg, #eff5fa, #f7f9fc 72%);
 }
 .hero-text h1 {
-  font-size: clamp(2.65rem, 4.2vw, 4.4rem);
-  line-height: 1.13;
-  letter-spacing: -.035em;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.22;
+  text-wrap: balance;
+  letter-spacing: -.02em;
 }
-.hero-text h1 span { display: block; }
+.hero-text h1 span { display: inline-block; }
 .hero-text h1::before {
   content: "";
   display: block;
   width: 33px;
   height: 3px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   background: var(--red);
 }
 .hero-text p {
   max-width: 32em;
-  margin-top: 15px;
+  margin-top: 10px;
   color: var(--muted);
-  font-size: 1.075rem;
+  font-size: 1rem;
 }
-.group-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+.group-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
 .group-nav a {
   display: inline-block;
   padding: 4px 9px;
@@ -229,6 +254,9 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
 .group-nav a:hover { border-color: var(--navy); }
 .hero-figure {
   display: block;
+  justify-self: end;
+  width: 100%;
+  max-width: 350px;
   overflow: hidden;
   border: 1px solid #d4e0eb;
   border-top: 3px solid var(--navy);
@@ -255,7 +283,7 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
   padding-left: 11px;
   border-left: 3px solid var(--red);
 }
-.group-heading h2 { font-size: clamp(1.32rem, 2vw, 1.85rem); line-height: 1.25; }
+.group-heading h2 { font-size: clamp(1.16rem, 1.5vw, 1.46rem); line-height: 1.3; }
 .group-heading p { margin-top: 4px; color: var(--muted); }
 .chart-grid {
   display: grid;
@@ -296,16 +324,16 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
 .english {
   color: var(--red);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1rem;
+  font-size: .92rem;
   font-style: italic;
 }
 .detail-heading h1 {
-  margin: 4px 0 12px;
-  font-size: clamp(2.4rem, 4.3vw, 4.4rem);
-  line-height: 1.12;
-  letter-spacing: -.035em;
+  margin: 3px 0 8px;
+  font-size: clamp(1.65rem, 2.6vw, 2.42rem);
+  line-height: 1.23;
+  letter-spacing: -.02em;
 }
-.question { color: var(--muted); font-size: 1.14rem; }
+.question { color: var(--muted); font-size: 1rem; }
 .detail-grid { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); align-items: start; gap: 21px; }
 .example {
   min-width: 0;
@@ -321,7 +349,7 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
   gap: 10px;
   padding: 15px 17px 0;
 }
-.example-heading h2 { font-size: clamp(1.03rem, 1.4vw, 1.25rem); line-height: 1.4; }
+.example-heading h2 { font-size: 1.04rem; line-height: 1.4; }
 .example-heading span { flex: none; color: var(--navy); font-size: .85rem; }
 .example > img { width: 100%; aspect-ratio: 1120 / 716; object-fit: contain; }
 .example figcaption { padding: 11px 17px 4px; border-top: 1px solid var(--line); background: var(--surface); }
@@ -340,7 +368,7 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
   background: var(--surface);
 }
 .reading section + section { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); }
-.reading h2 { margin-bottom: 4px; font-size: 1.1rem; }
+.reading h2 { margin-bottom: 4px; font-size: 1rem; }
 .reading p, .example figcaption, .method p { color: var(--muted); }
 .method-link { display: inline-block; margin-top: 12px; }
 .method {
@@ -351,8 +379,8 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
   padding: 18px 0 0;
   border-top: 1px solid var(--line);
 }
-.method h2 { font-size: 1.43rem; }
-.method h3 { margin-top: 6px; font-size: 1.06rem; }
+.method h2 { font-size: 1.24rem; }
+.method h3 { margin-top: 6px; font-size: 1rem; }
 .method-description p { margin-top: 5px; }
 .source { display: inline-block; margin-top: 7px; font-size: .9rem; }
 .equation-card {
@@ -422,9 +450,9 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
   .sidebar.is-open { display: block; }
   .main { padding: 19px 13px 32px; }
   .home-hero { padding: 17px 14px; }
-  .hero-text h1 { font-size: clamp(2.08rem, 8.5vw, 3.15rem); }
+  .hero-text h1 { font-size: clamp(1.57rem, 5.9vw, 2rem); }
   .hero-text h1::before { margin-bottom: 10px; }
-  .hero-text p { margin-top: 10px; font-size: 1rem; }
+  .hero-text p { margin-top: 8px; font-size: .95rem; }
   .group-nav { margin-top: 14px; }
   .gallery { gap: 25px; margin-top: 22px; }
   .group-heading p { font-size: .94rem; }
@@ -432,8 +460,7 @@ section[id], #main { scroll-margin-top: calc(var(--header) + 20px); }
   .tile-name { margin-inline: 8px; }
   .tile-question { margin-inline: 8px; font-size: .865rem; }
   .detail-heading { margin-top: 16px; }
-  .detail-heading h1 { font-size: clamp(2rem, 9.8vw, 3.25rem); }
-  .question { font-size: 1rem; }
+  .detail-heading h1 { font-size: clamp(1.5rem, 6.5vw, 2rem); }
   .example-heading, .example figcaption, .downloads { padding-inline: 11px; }
   .reading { display: block; padding: 12px 13px; }
   .reading section + section { margin-top: 10px; padding: 9px 0 0; border-left: 0; border-top: 1px solid var(--line); }

@@ -26,15 +26,18 @@ def directory(prefix, active):
     sections = []
     for group in GROUPS:
         links = []
+        group_open = ""
         for chart in group.charts:
             current = ' aria-current="page"' if active == chart.slug else ""
+            if current:
+                group_open = " open"
             links.append(
                 f'<li><a class="nav-link" data-search="{search_text(chart)}" '
                 f'href="{chart_href(prefix, chart)}"{current}>{escape(chart.name)}</a></li>'
             )
         sections.append(
-            f'<section class="nav-group"><h3>{escape(group.name)}</h3>'
-            f'<ul>{"".join(links)}</ul></section>'
+            f'<details class="nav-group"{group_open}><summary>{escape(group.name)}</summary>'
+            f'<ul>{"".join(links)}</ul></details>'
         )
     return "".join(sections)
 
@@ -122,12 +125,12 @@ def home():
       <section class="home-hero" aria-labelledby="home-title">
         <div class="hero-text">
           <h1 id="home-title"><span>数据分析方法</span><span>与图表指南</span></h1>
-          <p>从 {len(CHARTS)} 种常用图表出发，了解每张图能回答什么问题、用到哪些模型，以及结果该怎么读。</p>
+          <p>{len(CHARTS)} 种图表按入门到进阶排列。每张图都有例图、模型与公式。</p>
           <nav class="group-nav" aria-label="按类别浏览">{categories}</nav>
         </div>
-        <a href="charts/scree.html" class="hero-figure" aria-label="查看碎石图">
-          <img src="assets/charts/scree.png" alt="" width="1120" height="716" fetchpriority="high">
-          <span>碎石图 <small>主成分解释方差</small></span>
+        <a href="charts/histogram.html" class="hero-figure" aria-label="查看平面直方图">
+          <img src="assets/charts/histogram.png" alt="" width="1120" height="716" fetchpriority="high">
+          <span>平面直方图 <small>单变量分布</small></span>
         </a>
       </section>
       <p class="empty home-empty" id="empty-results" hidden>没有找到匹配的图表。试试「回归」「PCA」或其他图名。</p>

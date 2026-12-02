@@ -8,6 +8,7 @@ const count = document.querySelector("#chart-count");
 const directoryGroups = [...sidebar.querySelectorAll(".nav-group")];
 const galleryGroups = [...document.querySelectorAll(".chart-group")];
 const chartLinks = [...sidebar.querySelectorAll(".nav-link")];
+let expandedBeforeSearch = null;
 
 // Links shared from the original hash-based site still open their chart pages.
 if (galleryGroups.length && location.hash) {
@@ -30,6 +31,9 @@ function filter() {
   const match = item => normalize(item.dataset.search).includes(query);
   let visible = 0;
 
+  if (query && expandedBeforeSearch === null) {
+    expandedBeforeSearch = new Set(directoryGroups.filter(group => group.open));
+  }
   for (const link of chartLinks) {
     const shown = match(link);
     link.closest("li").hidden = !shown;
@@ -37,7 +41,10 @@ function filter() {
   }
   for (const group of directoryGroups) {
     group.hidden = !group.querySelector("li:not([hidden])");
+    if (query) group.open = !group.hidden;
+    else if (expandedBeforeSearch !== null) group.open = expandedBeforeSearch.has(group);
   }
+  if (!query) expandedBeforeSearch = null;
   for (const group of galleryGroups) {
     for (const tile of group.querySelectorAll(".chart-tile")) tile.hidden = !match(tile);
     group.hidden = !group.querySelector(".chart-tile:not([hidden])");
