@@ -1,38 +1,38 @@
 # 数据分析方法与图表指南
 
-**v1.0.0** 收录 **100 种科研与数学建模常用图表**。先按要解决的问题找图，再按难度浏览，也可以单独筛选三维图。每张图都有例图、绘制步骤、适用条件、模型和公式。
+**v1.1.0 · 176 种图表 · 17 种三维图**
 
-## 🔗 在线网站
+面向科研数据分析、统计建模与结果汇报。可以按研究问题查找合适的图，也可以用图名、模型名、难度、直观性和维度筛选。每张图配有读图说明、适用条件、绘制步骤、模型与公式。
 
-**[strider002.github.io/data-chart-guide](https://strider002.github.io/data-chart-guide/)**
+## 🔗 在线入口
 
-## 📊 例图速览
+**[浏览图表目录](https://strider002.github.io/data-chart-guide/)** · **[什么时候用哪些图](https://strider002.github.io/data-chart-guide/choose.html)** · **[下载选图 Skill](https://github.com/Strider002/data-chart-guide/releases/download/v1.1.0/research-chart-guide-v1.1.0.zip)** · [版本发布页](https://github.com/Strider002/data-chart-guide/releases/tag/v1.1.0)
 
-- 看一组数据的分布 · [平面直方图](https://strider002.github.io/data-chart-guide/charts/histogram.html)
-- 找出回归误差的规律 · [残差图](https://strider002.github.io/data-chart-guide/charts/residual.html)
-- 展示预测的不确定性 · [预测区间图](https://strider002.github.io/data-chart-guide/charts/forecast.html)
-- 选择主成分数量 · [碎石图](https://strider002.github.io/data-chart-guide/charts/scree.html)
-- 比较多目标方案 · [帕累托前沿图](https://strider002.github.io/data-chart-guide/charts/pareto-front.html)
-- 看两个因素的交互响应 · [三维响应曲面](https://strider002.github.io/data-chart-guide/charts/response-surface.html)
+## 🧭 如何使用
 
-100 张例图均使用模拟数据，详情页提供 PNG 和 CSV 下载。10 种三维图支持默认、侧视和俯视切换。星级表示读图与绘制难度，满分 5 星，可用半星。
+左侧目录可按一级分类展开，每类按难度由低到高排列。首页集中显示所有图表入口。点击图表可下载 PNG、Python 和 CSV，三维图还可切换默认、侧视和俯视。
 
-## 🧭 科研选图 Skill
+| 星级 | 含义 |
+| --- | --- |
+| 难度 | 计算、绘制和正确解释所需的统计前提与操作复杂度。 |
+| 直观性 | 这张图回答标题中研究问题的直接程度。 |
 
-[查看 Skill](skills/research-chart-guide/SKILL.md) · [下载 v1.0.0 Skill 包](https://github.com/Strider002/data-chart-guide/releases/download/v1.0.0/research-chart-guide-v1.0.0.zip) · [版本发布页](https://github.com/Strider002/data-chart-guide/releases/tag/v1.0.0)
+两项均为五星制，允许半星。例图使用模拟数据。每个 Python 文件可独立运行并重建对应图表，CSV 保存相应模拟观测或用于制图的统计量。
 
-Skill 提供按研究问题选图的入口、100 张图的离线画法索引，以及可运行的配对比较、校准曲线和三维曲面模板。解压后，把整个 `research-chart-guide` 目录放入 Codex 的 `skills` 目录即可使用。
+## 📦 安装选图 Skill
 
-## 🐍 Python 项目
+[下载 ZIP](https://github.com/Strider002/data-chart-guide/releases/download/v1.1.0/research-chart-guide-v1.1.0.zip) 后解压，将完整的 `research-chart-guide` 文件夹放入 `~/.codex/skills/`。在 Windows 上可通过资源管理器打开 `%USERPROFILE%\.codex\skills`。在新的 Codex 对话中输入 `$research-chart-guide` 并描述研究问题。
 
-Python 负责维护[任务目录](catalog.py)与[图表条目](v1_catalog.py)、[生成例图](scripts/generate_charts.py)，以及[构建静态页面与 Skill 索引](build_site.py)。原有图表的说明见 [guide.py](guide.py)。
+Skill 随附按研究问题组织的决策指南、10 份分类分册和 Python 绘制模板。分册说明适用条件、绘图口径，并提供图表详情、代码和数据的索引。[查看 Skill 源码](skills/research-chart-guide/SKILL.md)
+
+## 🐍 本地查看与维护
+
+可直接打开 `index.html` 浏览。Python 负责维护目录、生成图表与下载素材、构建页面和 Skill 分册，网站通过 GitHub Pages 提供访问。
 
 <details>
-<summary>本地查看与重新生成</summary>
+<summary>重新构建</summary>
 
-直接用浏览器打开 `index.html` 即可查看。也可以在项目目录运行 `python -m http.server 8000`，再访问 [localhost:8000](http://localhost:8000/)。
-
-修改图表或说明后，可以运行以下命令重新生成网站。只修改说明或公式时，运行最后一条即可。若要指定制图字体，可给制图命令加上 `--font` 和中文字体文件路径。
+在项目目录执行以下命令。修改图表说明或公式时，可直接运行最后一条命令。生成图表时，`--font` 可指定中文字体文件。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -42,6 +42,6 @@ python build_site.py
 
 </details>
 
-## 图表设计参考
+## 参考
 
-Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*. [arXiv:2609.00065](https://doi.org/10.48550/arXiv.2609.00065)
+各条目的方法来源列在对应页面的「模型与公式」中。图表设计另参考 [Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065)。

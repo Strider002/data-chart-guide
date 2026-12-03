@@ -15,6 +15,7 @@ from scipy.stats import t
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SELECTED_EXAMPLE = None
 BLUE = "#244e83"
 RED = "#9f3f39"
 TEAL = "#257265"
@@ -72,6 +73,9 @@ def panel(*, grid_axis="both", margins=(.15, .95, .17, .93)):
 
 
 def save_example(slug, fig, columns, rows):
+    if SELECTED_EXAMPLE is not None and SELECTED_EXAMPLE != slug:
+        plt.close(fig)
+        return
     fig.savefig(ROOT / "assets" / "charts" / f"{slug}.png", dpi=160)
     spatial = next((axis for axis in fig.axes if axis.name == "3d"), None)
     if spatial is not None:
@@ -91,7 +95,7 @@ def save_example(slug, fig, columns, rows):
         writer = csv.writer(stream)
         writer.writerow(columns)
         for row in rows:
-            writer.writerow([round(float(value), 6) if isinstance(value, (float, np.floating))
+            writer.writerow([float(value) if isinstance(value, (float, np.floating))
                              else value for value in row])
 
 

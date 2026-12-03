@@ -21,6 +21,7 @@ class Chart:
     difficulty: float = 0
     recipe: str = ""
     is_3d: bool = False
+    clarity: float = 0
 
 
 @dataclass(frozen=True)

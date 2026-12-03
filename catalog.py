@@ -7,9 +7,10 @@ from v1_catalog import (
     COMPARISONS, DIAGNOSTICS, EVALUATION, EXPLORATION, OPTIMIZATION,
     RELATIONSHIPS, RELIABILITY, SERIES, STRUCTURE, THREE_D,
 )
+import v11_catalog as expanded
 
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 _LEGACY = {chart.slug: chart for group in ORIGINAL for chart in group.charts}
 _LEGACY_RECIPES = {
     "histogram": (1, "指定等宽箱和箱边界，横轴放数值、纵轴放记录数，从零起画相邻柱。"),
@@ -55,32 +56,46 @@ def legacy(*slugs):
                  for slug in slugs)
 
 
+_CLARITY = {
+    slug: rating
+    for rating, slugs in {
+        5: "histogram boxplot dot-frequency missing-matrix bar paired-lines dumbbell scatter-fit actual-predicted confusion-matrix time-series residual gantt",
+        4.5: "missing-patterns ecdf violin raincloud grouped-bar stacked-share mean-ci coefficients interaction effect-size forest power hexbin loess binned-relationship calibration learning-curve gains training-loss model-error time-calendar forecast rolling-error stl forecast-fan changepoint vif bootstrap tornado cooks-distance permutation-importance scree cluster-elbow cluster-profile control-chart kaplan-meier convergence feasible-region pareto-front",
+        3.5: "boxen qq bubble parallel-coordinates ellipse ks pacf periodogram ale mcmc-trace distance-heatmap pca-biplot tsne space-time-trajectory vector-field coordinate-errors-3d triangulated-surface covariance-ellipsoid ecdf-surface tetrahedral-composition spectral-waterfall",
+    }.items()
+    for slug in slugs.split()
+}
+
+
 def group(slug, name, description, *parts):
-    charts = (chart for entries in parts for chart in entries)
+    charts = (
+        chart if chart.clarity else replace(chart, clarity=_CLARITY.get(chart.slug, 4))
+        for entries in parts for chart in entries
+    )
     return Group(slug, name, description, tuple(sorted(charts, key=lambda chart: chart.difficulty)))
 
 
 GROUPS = (
     group("distribution", "看数据与分布", "先看取值范围、离群和缺失，再读分布形态。",
-          legacy("histogram", "boxplot", "missing-patterns", "ecdf", "density", "qq"), EXPLORATION),
+          legacy("histogram", "boxplot", "missing-patterns", "ecdf", "density", "qq"), EXPLORATION, expanded.DISTRIBUTIONS),
     group("comparison", "比较组别与效果", "比较总量、构成、配对变化、效应量和区间。",
-          legacy("paired-lines", "coefficients", "interaction"), COMPARISONS),
+          legacy("paired-lines", "coefficients", "interaction"), COMPARISONS, expanded.COMPARISONS),
     group("relationships", "分析变量关系", "看相关方向、局部趋势、高维剖面和列联结构。",
-          legacy("scatter-fit", "hexbin", "correlation"), RELATIONSHIPS),
+          legacy("scatter-fit", "hexbin", "correlation"), RELATIONSHIPS, expanded.RELATIONSHIPS),
     group("classification", "评估模型表现", "核对预测误差、分类阈值、概率校准和验证稳定性。",
-          legacy("actual-predicted", "confusion-matrix", "roc", "precision-recall", "calibration", "learning-curve"), EVALUATION),
+          legacy("actual-predicted", "confusion-matrix", "roc", "precision-recall", "calibration", "learning-curve"), EVALUATION, expanded.EVALUATION),
     group("time", "分析时序与预测", "从趋势、季节和滞后出发，再看回测与未来区间。",
-          legacy("time-series", "acf", "stl", "rolling-error", "forecast"), SERIES),
+          legacy("time-series", "acf", "stl", "rolling-error", "forecast"), SERIES, expanded.SERIES),
     group("diagnostics", "诊断与解释模型", "检查拟合误差、影响点、参数敏感性和预测贡献。",
-          legacy("residual", "scale-location", "cooks-distance", "partial-dependence", "permutation-importance"), DIAGNOSTICS),
+          legacy("residual", "scale-location", "cooks-distance", "partial-dependence", "permutation-importance"), DIAGNOSTICS, expanded.DIAGNOSTICS),
     group("structure", "做降维与聚类", "比较成分、样本距离、簇数和组内分离程度。",
-          legacy("scree", "pca-biplot", "dendrogram", "silhouette"), STRUCTURE),
+          legacy("scree", "pca-biplot", "dendrogram", "silhouette"), STRUCTURE, expanded.STRUCTURE),
     group("quality", "看生存与质量", "识别删失、寿命分布及过程异常。",
-          RELIABILITY),
+          RELIABILITY, expanded.QUALITY),
     group("optimization", "做优化与决策", "展示约束、收敛、排程和多目标方案。",
-          legacy("pareto-front"), OPTIMIZATION),
+          legacy("pareto-front"), OPTIMIZATION, expanded.OPTIMIZATION),
     group("spatial", "画三维与空间图", "当第三维有实际含义时，切换视角查看点云、曲面与工程场。",
-          legacy("vector-field"), THREE_D),
+          legacy("vector-field"), THREE_D, expanded.SPATIAL_ENTRIES),
 )
 
 CHARTS = tuple(chart for category in GROUPS for chart in category.charts)

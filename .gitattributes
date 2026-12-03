@@ -1,2 +1,5 @@
 /index.html linguist-generated=true
 /charts/*.html linguist-generated=true
+/choose.html linguist-generated=true
+/assets/python/*.py linguist-generated=true
+/assets/data/*.csv -text whitespace=cr-at-eol

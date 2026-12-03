@@ -11,6 +11,7 @@ const chartLinks = [...sidebar.querySelectorAll(".nav-link")];
 const tools = document.querySelector("#catalog-tools");
 const homeSearch = document.querySelector("#home-search");
 const maxStars = document.querySelector("#filter-stars");
+const minClarity = document.querySelector("#filter-clarity");
 const dimension = document.querySelector("#filter-dimension");
 const clear = document.querySelector("#clear-filters");
 const resultsCount = document.querySelector("#filter-count");
@@ -33,13 +34,18 @@ function normalize(value) {
 }
 
 function filter() {
-  const query = normalize(search.value.trim());
+  const terms = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
   const stars = Number(maxStars?.value ?? 5);
+  const clarity = Number(minClarity?.value ?? 0);
   const view = dimension?.value ?? "";
-  const activeFilter = Boolean(query || view || stars < 5);
-  const match = item => normalize(item.dataset.search).includes(query)
-    && Number(item.dataset.stars) <= stars
-    && (!view || item.dataset.dimension === view);
+  const activeFilter = Boolean(terms.length || view || stars < 5 || clarity);
+  const match = item => {
+    const searchable = normalize(item.dataset.search);
+    return terms.every(term => searchable.includes(term))
+      && Number(item.dataset.stars) <= stars
+      && Number(item.dataset.clarity) >= clarity
+      && (!view || item.dataset.dimension === view);
+  };
   let visible = 0;
 
   if (activeFilter && expandedBeforeSearch === null) {
@@ -81,10 +87,12 @@ if (tools) {
     filter();
   });
   maxStars.addEventListener("change", filter);
+  minClarity.addEventListener("change", filter);
   dimension.addEventListener("change", filter);
   clear.addEventListener("click", () => {
     homeSearch.value = search.value = dimension.value = "";
     maxStars.value = "5";
+    minClarity.value = "0";
     filter();
     homeSearch.focus();
   });

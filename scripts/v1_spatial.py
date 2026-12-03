@@ -4,6 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 from scipy.signal import periodogram
+from scipy.spatial import Delaunay
 from scipy.stats import chi2
 
 from chart_base import BLUE, FIGURE_SIZE, GOLD, INK, LINE, MUTED, RED, TEAL, save_example
@@ -55,7 +56,8 @@ def errors3():
         ax.errorbar(*point,xerr=spread[0],yerr=spread[1],zerr=spread[2],fmt="none",
                     ecolor=TEAL,elinewidth=1.4,capsize=2.0)
         ax.text(*(point+np.array([.02,.03,.23])),str(i),color=INK,fontsize=10)
-    ax.set(xlabel="x（毫米）",ylabel="y（毫米）",zlabel="z（毫米）",xlim=(0,6),ylim=(0,6),zlim=(0,6))
+    limits = (np.floor((mean-sd).min()), np.ceil((mean+sd).max()))
+    ax.set(xlabel="x（毫米）",ylabel="y（毫米）",zlabel="z（毫米）",xlim=limits,ylim=limits,zlim=limits)
     save_example("coordinate-errors-3d",fig,["测点","重复","x（毫米）","y（毫米）","z（毫米）"],
                  ((point,g,*values) for point,block in enumerate(repeated,1) for g,values in enumerate(block,1)))
 
@@ -100,12 +102,14 @@ def response_surface():
     coef=np.linalg.lstsq(design(x,y),target,rcond=None)[0]
     xx,yy=np.meshgrid(np.linspace(-2,2,37),np.linspace(-2,2,37))
     z=(design(xx,yy)@coef).reshape(xx.shape)
-    floor=min(0,z.min())
+    covered = Delaunay(np.c_[x, y]).find_simplex(np.c_[xx.ravel(), yy.ravel()]) >= 0
+    z = np.where(covered.reshape(xx.shape), z, np.nan)
+    floor=min(0,np.nanmin(z))
     fig,ax=spatial_axes()
     image=ax.plot_surface(xx,yy,z,cmap="viridis",alpha=.75,rstride=2,cstride=2)
     ax.contour(xx,yy,z,zdir="z",offset=floor,cmap="viridis",linewidths=.9)
     ax.scatter(x,y,target,color=INK,s=8,depthshade=False,alpha=.55)
-    ax.set(xlabel="因子 A（编码）",ylabel="因子 B（编码）",zlabel="预测响应",zlim=(floor,z.max()+.6))
+    ax.set(xlabel="因子 A（编码）",ylabel="因子 B（编码）",zlabel="预测响应",zlim=(floor,np.nanmax(z)+.6))
     colorbar(fig,image,"拟合响应")
     emit("response-surface",fig,["因子 A","因子 B","观测响应"],x,y,target)
 

@@ -1,0 +1,153 @@
+"""Reproduce the rolling-quantiles example from the Data Chart Guide.
+
+The seeded observations or model fit are reconstructed here. Running the script
+writes its PNG and CSV, and alternate views where applicable. The guide's CSV
+contains that same example's inputs or plotted statistics.
+
+Use --font with a Chinese font file if your system has no supported installed
+Chinese font. Dependencies are listed in the guide's requirements.txt.
+"""
+
+import argparse
+from pathlib import Path as FilePath
+
+import matplotlib
+matplotlib.use("Agg")
+from matplotlib import font_manager
+import csv
+import matplotlib.pyplot as plt
+import numpy as np
+
+ROOT = FilePath("chart-output")
+SELECTED_EXAMPLE = 'rolling-quantiles'
+
+
+INK = "#172538"
+
+
+MUTED = "#455469"
+
+
+FIGURE_SIZE = (7.0, 4.475)
+
+
+LINE = "#dae3eb"
+
+
+BLUE = "#244e83"
+
+
+PALE = "#e1edf8"
+
+
+def configure_plotting(font_path):
+    if font_path:
+        font_manager.fontManager.addfont(font_path)
+        family = font_manager.FontProperties(fname=font_path).get_name()
+    else:
+        for candidate in ["SimSun", "Songti SC", "Noto Serif CJK SC", "Noto Sans CJK SC"]:
+            try:
+                font_manager.findfont(candidate, fallback_to_default=False)
+            except ValueError:
+                continue
+            family = candidate
+            break
+        else:
+            raise SystemExit("Install a Chinese font or pass --font with its file path.")
+
+    plt.rcParams.update({
+        "font.family": [family, "DejaVu Sans"],
+        "font.size": 16,
+        "axes.labelcolor": INK,
+        "axes.edgecolor": "#71839a",
+        "axes.linewidth": .85,
+        "axes.unicode_minus": False,
+        "text.color": INK,
+        "xtick.color": MUTED,
+        "ytick.color": MUTED,
+        "xtick.labelsize": 15,
+        "ytick.labelsize": 15,
+        "legend.fontsize": 14,
+        "lines.solid_capstyle": "round",
+        "savefig.facecolor": "white",
+    })
+
+
+def panel(*, grid_axis="both", margins=(.15, .95, .17, .93)):
+    fig, ax = plt.subplots(figsize=FIGURE_SIZE)
+    left, right, bottom, top = margins
+    fig.subplots_adjust(left=left, right=right, bottom=bottom, top=top)
+    ax.set_axisbelow(True)
+    ax.grid(axis=grid_axis, color=LINE, linewidth=.72)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.tick_params(length=0, pad=7)
+    return fig, ax
+
+
+def save_example(slug, fig, columns, rows):
+    if SELECTED_EXAMPLE is not None and SELECTED_EXAMPLE != slug:
+        plt.close(fig)
+        return
+    fig.savefig(ROOT / "assets" / "charts" / f"{slug}.png", dpi=160)
+    spatial = next((axis for axis in fig.axes if axis.name == "3d"), None)
+    if spatial is not None:
+        views = ROOT / "assets" / "views"
+        views.mkdir(exist_ok=True)
+        azimuth = spatial.azim
+        spatial.view_init(elev=25, azim=azimuth + 95)
+        fig.savefig(views / f"{slug}-reverse.png", dpi=160)
+        spatial.view_init(elev=90, azim=azimuth)
+        spatial.set_zticks([])
+        spatial.set_zlabel("")
+        fig.savefig(views / f"{slug}-top.png", dpi=160)
+    plt.close(fig)
+    with (ROOT / "assets" / "data" / f"{slug}.csv").open(
+        "w", encoding="utf-8-sig", newline=""
+    ) as stream:
+        writer = csv.writer(stream)
+        writer.writerow(columns)
+        for row in rows:
+            writer.writerow([float(value) if isinstance(value, (float, np.floating))
+                             else value for value in row])
+
+
+def emit(slug, fig, labels, *columns):
+    save_example(slug, fig, labels, zip(*columns))
+
+
+def rolling_bands(kind):
+    rng=np.random.default_rng(739)
+    y=rng.normal(0,np.r_[np.full(51,.52),np.full(50,1.4),np.full(49,.7)])+.024*np.arange(150)
+    n=18; seq=np.arange(len(y))
+    window=np.lib.stride_tricks.sliding_window_view(y,n)
+    fig,ax=panel()
+    if kind=="rolling-volatility":
+        s=window.std(axis=1,ddof=1)
+        ax.plot(seq[n-1:],s,color=BLUE,lw=1.9)
+        ax.set(ylabel="18 期滚动标准差",ylim=(0,None))
+    else:
+        lo,m,hi=np.quantile(window,[.1,.5,.9],axis=1)
+        ax.plot(seq,y,color="#a5b6c9",lw=.9,label="原记录")
+        ax.fill_between(seq[n-1:],lo,hi,color=PALE,label="P10–P90")
+        ax.plot(seq[n-1:],m,color=BLUE,label="滚动中位数")
+        ax.set(ylabel="观测量")
+        ax.legend(frameon=False,fontsize=11)
+    ax.set_xlabel("窗口结束期")
+    emit(kind,fig,["期","观测量"],seq,y)
+
+
+def main():
+    global ROOT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--font", help="Path to a Chinese font file")
+    parser.add_argument("--output", type=FilePath, default=ROOT, help="Output directory")
+    options = parser.parse_args()
+    ROOT = options.output
+    configure_plotting(options.font)
+    for folder in ("charts", "data"):
+        (ROOT / "assets" / folder).mkdir(parents=True, exist_ok=True)
+    rolling_bands('rolling-quantiles')
+
+
+if __name__ == "__main__":
+    main()
