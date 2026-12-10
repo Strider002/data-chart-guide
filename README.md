@@ -1,12 +1,12 @@
 # 数据分析方法与图表指南
 
-**v1.1.0 · 176 种图表 · 17 种三维图**
+**v1.2.0 · 176 种图表 · 17 种三维图**
 
 面向科研数据分析、统计建模与结果汇报。可以按研究问题查找合适的图，也可以用图名、模型名、难度、直观性和维度筛选。每张图配有读图说明、适用条件、绘制步骤、模型与公式。
 
 ## 🔗 在线入口
 
-**[浏览图表目录](https://strider002.github.io/data-chart-guide/)** · **[什么时候用哪些图](https://strider002.github.io/data-chart-guide/choose.html)** · **[下载选图 Skill](https://github.com/Strider002/data-chart-guide/releases/download/v1.1.0/research-chart-guide-v1.1.0.zip)** · [版本发布页](https://github.com/Strider002/data-chart-guide/releases/tag/v1.1.0)
+**[浏览图表目录](https://strider002.github.io/data-chart-guide/)** · **[什么时候用哪些图](https://strider002.github.io/data-chart-guide/choose.html)** · **[下载选图 Skill](https://github.com/Strider002/data-chart-guide/releases/download/v1.2.0/research-chart-guide-v1.2.0.zip)** · [版本发布页](https://github.com/Strider002/data-chart-guide/releases/tag/v1.2.0)
 
 ## 🧭 如何使用
 
@@ -21,9 +21,12 @@
 
 ## 📦 安装选图 Skill
 
-[下载 ZIP](https://github.com/Strider002/data-chart-guide/releases/download/v1.1.0/research-chart-guide-v1.1.0.zip) 后解压，将完整的 `research-chart-guide` 文件夹放入 `~/.codex/skills/`。在 Windows 上可通过资源管理器打开 `%USERPROFILE%\.codex\skills`。在新的 Codex 对话中输入 `$research-chart-guide` 并描述研究问题。
+1. [下载 v1.2.0 ZIP](https://github.com/Strider002/data-chart-guide/releases/download/v1.2.0/research-chart-guide-v1.2.0.zip) 并解压。
+2. 将完整的 `research-chart-guide` 文件夹放入 `~/.agents/skills/`。在 Windows 上可通过资源管理器打开 `%USERPROFILE%\.agents\skills`。仅在当前项目使用时，可放入项目的 `.agents/skills/`。
+3. 确认 `SKILL.md` 位于 `research-chart-guide` 文件夹内。已有旧版时，在原安装位置更新，避免出现两个同名条目。
+4. 在新的 Codex 对话中输入 `$research-chart-guide` 并描述研究问题。
 
-Skill 随附按研究问题组织的决策指南、10 份分类分册和 Python 绘制模板。分册说明适用条件、绘图口径，并提供图表详情、代码和数据的索引。[查看 Skill 源码](skills/research-chart-guide/SKILL.md)
+Skill 随附按研究问题组织的选图指南和 10 份分类分册。v1.2.0 新增制图与验收指南，涵盖数据核对、组合图设计和按成品尺寸检查。配对比较、概率校准和响应曲面模板也已更新。[查看 Skill 源码](skills/research-chart-guide/SKILL.md)
 
 ## 🐍 本地查看与维护
 

@@ -244,7 +244,8 @@ def choose():
         <h2>安装选图 Skill</h2>
         <ol>
           <li><a href="{SKILL_DOWNLOAD}">下载并解压 ZIP</a>。</li>
-          <li>把完整的 <code>research-chart-guide</code> 文件夹复制到 <code>~/.codex/skills/</code>。Windows 可在资源管理器输入 <code>%USERPROFILE%\\.codex\\skills</code>。</li>
+          <li>将解压出的 <code>research-chart-guide</code> 文件夹放到 <code>~/.agents/skills/</code>。Windows 可在资源管理器输入 <code>%USERPROFILE%\\.agents\\skills</code>。仅在当前项目使用时，可放入项目的 <code>.agents/skills/</code>。</li>
+          <li>确认 <code>SKILL.md</code> 位于 <code>research-chart-guide</code> 文件夹内。已有旧版时，在原安装位置更新，避免出现两个同名条目。</li>
           <li>在新的 Codex 对话中输入 <code>$research-chart-guide</code>，再描述研究问题、数据结构、模型和读者需要看到的结果。</li>
         </ol>
         <p><a href="{REPOSITORY}/tree/v{VERSION}/skills/research-chart-guide">查看 Skill 源码</a></p>
@@ -363,7 +364,7 @@ def detail(group, chart, position):
 def main():
     ids = {chart.slug for chart in CHARTS}
     if len(ids) != len(CHARTS) or len(CHARTS) != 176:
-        raise ValueError("Version 1.1 requires 176 distinct chart slugs.")
+        raise ValueError("Expected 176 distinct chart slugs.")
     for chart in CHARTS:
         scores = (chart.difficulty, chart.clarity)
         if not chart.recipe or any(not 1 <= score <= 5 or score * 2 % 1 for score in scores):

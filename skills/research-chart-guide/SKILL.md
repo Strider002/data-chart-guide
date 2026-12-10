@@ -1,16 +1,19 @@
 ---
 name: research-chart-guide
-description: Select, draw, or review research charts for statistical analyses, fitted models, time series, optimization, and three-dimensional data. Use when the user asks which figure fits a research question, needs a plotting recipe, or wants a model result visualized from data.
+description: Select, draw, revise, or review evidence-based research figures from statistical data or model outputs, including experiments, forecasts, optimization, and spatial data. Use for chart choice, reproducible Python figures, figure audits, and multi-panel scientific figures.
 ---
 
 # 科研图表选型与绘制
 
-## 工作顺序
+## 按任务处理
 
-1. 用一句话概括读者需要从图中判断什么。确认观测单位、目标量、分组或配对、时间顺序和已有模型输出。
-2. 先查 [什么时候用哪些图](references/selection.md)。沿对应问题的候选顺序选主图。只有需要显示另一种关键信息时才加补图，并说明补图回答什么。
-3. 在下方分册中打开图表条目，确认输入字段、统计口径、轴、参考线和区间。详情页提供公式、独立运行的 Python 和配套 CSV。处理用户数据时，先将脚本中的模拟输入替换为用户数据，并按研究设计复算统计量。
-4. 如果数据结构或模型输出不足以支持图表，列出缺少的明细并给出能用现有字段绘制的图。回归和预测先查结果来自训练、验证、留出还是滚动回测，再决定用图支持哪些判断。
+| 用户需要 | 从哪里开始 |
+| --- | --- |
+| 只选图 | 说清读者要判断什么，再查 [什么时候用哪些图](references/selection.md)。给出主图、必要字段和选择理由。只有候选回答的问题不同时，才列出备选。 |
+| 从数据画图 | 先抽查数据，再读对应分册。需要绘制多面板、投稿图或整组图件时，查 [制图与验收](references/production.md)。配对比较、概率校准和拟合曲面可参考 [Python 绘制模板](references/python-patterns.md)。 |
+| 审查或定向修改 | 从用户当前确认过的图、代码和数据出发。审查先核对统计口径，再按交付尺寸查看原图。修改按用户指定的范围改动，用相同尺寸复核导出结果。 |
+
+这个 Skill 负责表达可由数据或模型输出支撑的结论。研究流程、模型结构或实验装置的示意图按对象与关系另行规划。混合图件应在图注中说明哪些面板来自数据，哪些面板用于解释过程。
 
 ## 从问题选图
 
@@ -29,11 +32,9 @@ description: Select, draw, or review research charts for statistical analyses, f
 
 10 个分册共收录 176 种图。难度衡量计算、绘制及解释的统计门槛，直观性衡量该例图回答对应问题的直接程度。两项均以五星和半星呈现，选型仍取决于数据与研究问题。
 
-## 绘制与验收
+## 绘图时核对
 
-- **数据与模型先对齐。** 组间设计先查独立、配对或分层。预测评估记录数据划分，时序回测只使用预测时点前可知的信息。需要重采样时，保留配对、聚类或时间结构。
-- **把图上的统计量说清。** 标出轴单位、比例分母、参考线与区间类型。区分原始波动、估计不确定性、未来观测、缺失和删失。分类模型注明阈值，校准图补分箱样本量。
-- **三维有定义才用。** 分别标注空间位置、时间、响应高度或组成份额。比较视角时保持坐标、比例和色标一致。遮挡较重时加正交视图、切片或二维等高线，保留可复核读数。
-- **最后看实际导出图。** 检查文字、重叠、色标、零基线、对齐和图注。重要类别或曲线同时用形状、线型或文字区分。代码写清输入字段、随机种子和统计口径。
-
-需要写代码时，优先结合分册和专用下载脚本，也可参考 [Python 绘制模板](references/python-patterns.md)。交付时给出选图理由、适用前提、实际用到的数据列和统计量，注明模拟或真实数据。
+- 明确观测单位与推断单位。按标识配对，核对重复键和缺失，按实际研究设计选择聚合或重采样单位。预测评估标明训练、留出或回测，回测只使用预测时点可知的信息。
+- 从用户数据重算图中数字、区间与分母。网站脚本随附的是模拟输入。手头只有汇总值时，仅画可从汇总值支持的图层，并指出缺少哪些可用于推断的输入。
+- 第三轴要有可解释的单位或定义。曲面标出观测支持范围。遇到遮挡或需要精确读数时，加正交投影、切片或等高线，并对齐范围和色标。
+- 打开实际导出的图，检查有效字号、裁切、叠放和图注。交付说明应能让读者把图中关键数值对应到原始字段、统计口径和数据来源。

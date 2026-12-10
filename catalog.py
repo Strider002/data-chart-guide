@@ -10,7 +10,7 @@ from v1_catalog import (
 import v11_catalog as expanded
 
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 _LEGACY = {chart.slug: chart for group in ORIGINAL for chart in group.charts}
 _LEGACY_RECIPES = {
     "histogram": (1, "指定等宽箱和箱边界，横轴放数值、纵轴放记录数，从零起画相邻柱。"),
